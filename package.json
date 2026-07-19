@@ -1,7 +1,7 @@
 {
   "name": "trainr",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.0.1",
+  "private": false,
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -27,7 +27,9 @@
     "happy-dom": "latest",
     "oxlint": "latest",
     "typescript": "latest",
-    "vitest": "latest"
+    "vitest": "latest",
+    "@types/bun": "latest"
   },
-  "packageManager": "bun@1.2.2"
+  "packageManager": "bun@1.2.2",
+  "module": "index.ts"
 }
