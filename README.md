@@ -1,17 +1,8 @@
-# VitePlus Template  
+Rule #1
 
-My personal React 19 starter template.  
+Make boring things first.
 
-## Stack  
-- React 19 
-- Bun 
-- Rolldown (Vite) 
-- TypeScript 
-- Zustand 
-- Vitest 
-- Testing Library 
-- Oxlint
+If a feature doesn't improve importing, parsing or
+displaying the first training activity, don't build it yet.
 
-## Create project  
-
-Use this repository as a GitHub Template.
+Moro to come!
