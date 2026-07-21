@@ -1,5 +1,8 @@
-import { UserDirectory } from "./components/UserDirectory";
-
 export function App() {
-  return <UserDirectory />;
+  return (
+    <main>
+      <h1>Trainr</h1>
+      <p>Training analytics for endurance athletes.</p>
+    </main>
+  )
 }
