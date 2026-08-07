@@ -12,23 +12,27 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@garmin/fitsdk": "^21.212.0",
     "@vitejs/plugin-react": "latest",
-    "vite": "npm:rolldown-vite@latest",
     "react": "latest",
     "react-dom": "latest",
+    "react-router-dom": "^7.18.2",
+    "recharts": "^3.10.1",
+    "vite": "npm:rolldown-vite@latest",
     "zustand": "latest"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "latest",
     "@testing-library/react": "latest",
     "@testing-library/user-event": "latest",
+    "@types/bun": "latest",
+    "@types/node": "^26.1.2",
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "happy-dom": "latest",
     "oxlint": "latest",
     "typescript": "latest",
-    "vitest": "latest",
-    "@types/bun": "latest"
+    "vitest": "latest"
   },
   "packageManager": "bun@1.2.2",
   "module": "index.ts"
