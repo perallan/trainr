@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import type { ParsedActivity } from '../features/import/fitParser';
-import { calculateRangeStats } from '../lib/activityAnalysis';
+import {
+  calculateIntensityFactor,
+  calculateRangeStats,
+  calculateTrainingStressScore,
+  filterRecordsByElapsedRange,
+} from '../lib/activityAnalysis';
 import { formatElapsedTime } from '../lib/chart';
 import {
   formatCadence,
@@ -16,18 +21,24 @@ import { ElevationChart } from './charts/ElevationChart';
 import { HeartRateChart } from './charts/HeartRateChart';
 import { PowerChart } from './charts/PowerChart';
 import { SpeedChart } from './charts/SpeedChart';
+import { HeartRateZoneDistribution } from './HeartRateZoneDistribution';
+import { PowerCurve } from './PowerCurve';
+import { PowerCurveChart } from './PowerCurveChart';
+import { PowerZoneDistribution } from './PowerZoneDistribution';
 
 type ActivitySummaryProps = {
   activity: ParsedActivity
 }
 
-
-
 export function ActivitySummary({
   activity,
 }: ActivitySummaryProps) {
   const ftp = useSettingsStore((state) => state.ftp)
-  const setFtp = useSettingsStore((state) => state.setFtp)
+
+  const maxHeartRate = useSettingsStore(
+    (state) => state.maxHeartRate,
+  )
+
   const [chartResetKey, setChartResetKey] = useState(0)
   const [selectedRange, setSelectedRange] = useState<{
     start: number
@@ -44,34 +55,34 @@ export function ActivitySummary({
       : null
 
   const intensityFactor =
-    selectedStats?.normalizedPower !== undefined && ftp > 0
-      ? selectedStats.normalizedPower / ftp
+    selectedStats !== null
+      ? calculateIntensityFactor(
+        selectedStats.normalizedPower,
+        ftp,
+      )
       : undefined
 
+  const trainingStressScore =
+    selectedStats !== null
+      ? calculateTrainingStressScore(
+        selectedStats.duration,
+        selectedStats.normalizedPower,
+        ftp,
+      )
+      : undefined
+
+  const selectedRecords =
+    selectedRange !== null
+      ? filterRecordsByElapsedRange(
+        activity.records,
+        selectedRange.start,
+        selectedRange.end,
+      )
+      : activity.records
 
   return (
     <section className="activity-summary">
       <h2>Activity summary</h2>
-
-      <div className="ftp-setting">
-        <label htmlFor="ftp">FTP</label>
-
-        <input
-          id="ftp"
-          type="number"
-          min="1"
-          value={ftp}
-          onChange={(event) => {
-            const value = Number(event.target.value)
-
-            if (Number.isFinite(value) && value > 0) {
-              setFtp(value)
-            }
-          }}
-        />
-
-        <span>W</span>
-      </div>
 
       <div className="summary-grid">
         <section className="summary-card">
@@ -183,6 +194,15 @@ export function ActivitySummary({
               </span>
 
               <span>
+                TSS
+                <strong>
+                  {trainingStressScore !== undefined
+                    ? trainingStressScore.toFixed(1)
+                    : '-'}
+                </strong>
+              </span>
+
+              <span>
                 Work
                 <strong>
                   {selectedStats.workKj !== undefined
@@ -209,12 +229,49 @@ export function ActivitySummary({
           </section>
         )}
 
-        <div className="chart-card">
-          <PowerChart
-            records={activity.records}
-            avgPower={activity.avgPower}
-          />
-        </div>
+        <section className="analysis-section">
+          <div className="analysis-section__header">
+            <div>
+              <span className="eyebrow">Cycling analysis</span>
+              <h2>Power</h2>
+              <p>
+                Power profile, zones and best efforts for this activity.
+              </p>
+            </div>
+          </div>
+
+          <div className="charts">
+            <div className="chart-card">
+              <PowerChart
+                records={activity.records}
+                avgPower={activity.avgPower}
+              />
+            </div>
+
+            <div className="chart-card">
+              <PowerZoneDistribution
+                records={selectedRecords}
+                ftp={ftp}
+                label={
+                  selectedRange !== null
+                    ? `Selected interval ${formatElapsedTime(selectedRange.start)}–${formatElapsedTime(selectedRange.end)}`
+                    : undefined
+                }
+              />
+            </div>
+
+            <div className="chart-card">
+              <PowerCurve records={selectedRecords} />
+            </div>
+
+            <div className="chart-card">
+              <PowerCurveChart
+                records={selectedRecords}
+                ftp={ftp}
+              />
+            </div>
+          </div>
+        </section>
 
         <div className="chart-card">
           <SpeedChart records={activity.records} />
@@ -224,6 +281,18 @@ export function ActivitySummary({
           <HeartRateChart
             records={activity.records}
             avgHeartRate={activity.avgHeartRate}
+          />
+        </div>
+
+        <div className="chart-card">
+          <HeartRateZoneDistribution
+            records={selectedRecords}
+            maxHeartRate={maxHeartRate}
+            label={
+              selectedRange !== null
+                ? `Selected interval ${formatElapsedTime(selectedRange.start)}–${formatElapsedTime(selectedRange.end)}`
+                : undefined
+            }
           />
         </div>
 

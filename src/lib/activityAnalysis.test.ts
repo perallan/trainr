@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { ActivityRecord } from '../features/import/fitParser';
-import { calculateNormalizedPower, calculateRangeStats } from './activityAnalysis';
+import {
+  calculateIntensityFactor,
+  calculateNormalizedPower,
+  calculateRangeStats,
+  calculateTrainingStressScore,
+  filterRecordsByElapsedRange,
+} from './activityAnalysis';
 
 const start = new Date('2026-01-01T10:00:00Z')
 
@@ -113,4 +119,113 @@ it('gives higher normalized power for variable power', () => {
 
   expect(normalizedPower).toBeDefined()
   expect(normalizedPower!).toBeGreaterThan(200)
+})
+
+describe('calculateIntensityFactor', () => {
+  it('calculates IF from normalized power and FTP', () => {
+    expect(
+      calculateIntensityFactor(250, 300),
+    ).toBeCloseTo(0.8333, 4)
+  })
+
+  it('returns undefined for invalid FTP', () => {
+    expect(
+      calculateIntensityFactor(250, 0),
+    ).toBeUndefined()
+  })
+})
+
+describe('calculateTrainingStressScore', () => {
+  it('returns 100 TSS for one hour at FTP', () => {
+    expect(
+      calculateTrainingStressScore(
+        3600,
+        300,
+        300,
+      ),
+    ).toBeCloseTo(100)
+  })
+
+  it('returns undefined when normalized power is missing', () => {
+    expect(
+      calculateTrainingStressScore(
+        3600,
+        undefined,
+        300,
+      ),
+    ).toBeUndefined()
+  })
+})
+
+describe('filterRecordsByElapsedRange', () => {
+  it('returns records inside the selected elapsed range', () => {
+    const start = new Date('2026-01-01T10:00:00Z')
+
+    const records = [
+      {
+        timestamp: start,
+        power: 100,
+        heartRate: undefined,
+        cadence: undefined,
+        speed: undefined,
+        altitude: undefined,
+        distance: 0,
+      },
+      {
+        timestamp: new Date(start.getTime() + 30_000),
+        power: 150,
+        heartRate: undefined,
+        cadence: undefined,
+        speed: undefined,
+        altitude: undefined,
+        distance: 300,
+      },
+      {
+        timestamp: new Date(start.getTime() + 60_000),
+        power: 200,
+        heartRate: undefined,
+        cadence: undefined,
+        speed: undefined,
+        altitude: undefined,
+        distance: 600,
+      },
+      {
+        timestamp: new Date(start.getTime() + 90_000),
+        power: 250,
+        heartRate: undefined,
+        cadence: undefined,
+        speed: undefined,
+        altitude: undefined,
+        distance: 900,
+      },
+    ]
+
+    const result = filterRecordsByElapsedRange(
+      records,
+      30,
+      60,
+    )
+
+    expect(result).toHaveLength(2)
+    expect(result[0]?.power).toBe(150)
+    expect(result[1]?.power).toBe(200)
+  })
+})
+
+it('returns an empty array when no timestamps exist', () => {
+  const records = [
+    {
+      timestamp: undefined,
+      power: 200,
+      heartRate: undefined,
+      cadence: undefined,
+      speed: undefined,
+      altitude: undefined,
+      distance: undefined,
+    },
+  ]
+
+  expect(
+    filterRecordsByElapsedRange(records, 0, 60),
+  ).toEqual([])
 })

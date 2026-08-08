@@ -215,3 +215,66 @@ export function calculateRangeStats(
     ),
   }
 }
+
+export function calculateIntensityFactor(
+  normalizedPower: number | undefined,
+  ftp: number,
+): number | undefined {
+  if (
+    normalizedPower === undefined ||
+    ftp <= 0
+  ) {
+    return undefined
+  }
+
+  return normalizedPower / ftp
+}
+
+export function calculateTrainingStressScore(
+  durationSeconds: number,
+  normalizedPower: number | undefined,
+  ftp: number,
+): number | undefined {
+  const intensityFactor =
+    calculateIntensityFactor(normalizedPower, ftp)
+
+  if (
+    normalizedPower === undefined ||
+    intensityFactor === undefined ||
+    ftp <= 0
+  ) {
+    return undefined
+  }
+
+  return (
+    (durationSeconds *
+      normalizedPower *
+      intensityFactor) /
+    (ftp * 3600)
+  ) * 100
+}
+
+export function filterRecordsByElapsedRange(
+  records: ActivityRecord[],
+  start: number,
+  end: number,
+): ActivityRecord[] {
+  const firstTimestamp = records.find(
+    (record) => record.timestamp !== undefined,
+  )?.timestamp
+
+  if (firstTimestamp === undefined) {
+    return []
+  }
+
+  return records.filter((record) => {
+    if (record.timestamp === undefined) {
+      return false
+    }
+
+    const elapsed =
+      (record.timestamp.getTime() - firstTimestamp.getTime()) / 1000
+
+    return elapsed >= start && elapsed <= end
+  })
+}
