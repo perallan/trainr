@@ -436,6 +436,81 @@ input[type="file"] {
   text-align: right;
 }
 
+.metric-distribution {
+  padding: 4px 0;
+}
+
+.metric-distribution__header {
+  margin-bottom: 24px;
+}
+
+.metric-distribution__header h3 {
+  margin: 0 0 6px;
+}
+
+.metric-distribution__header p {
+  margin: 0;
+  color: #8f9aa8;
+}
+
+.metric-distribution__list {
+  display: grid;
+  gap: 14px;
+}
+
+.metric-distribution__row {
+  display: grid;
+  grid-template-columns: 220px minmax(160px, 1fr) 110px;
+  align-items: center;
+  gap: 20px;
+}
+
+.metric-distribution__label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.metric-distribution__label>strong {
+  width: 28px;
+}
+
+.metric-distribution__label div {
+  display: grid;
+  gap: 2px;
+}
+
+.metric-distribution__label small {
+  color: #8f9aa8;
+}
+
+.metric-distribution__bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.metric-distribution__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.metric-distribution__value {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-distribution__value span {
+  min-width: 46px;
+  color: #8f9aa8;
+  text-align: right;
+}
+
 .analysis-section {
   display: grid;
   gap: 20px;

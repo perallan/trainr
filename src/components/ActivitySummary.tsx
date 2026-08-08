@@ -17,6 +17,7 @@ import {
 } from '../lib/format';
 import { useSettingsStore } from '../stores/settingsStore';
 import { ActivityMap } from './ActivityMap';
+import { CadenceDistribution } from './CadenceDistribution';
 import { CadenceChart } from './charts/CadenceChart';
 import { ElevationChart } from './charts/ElevationChart';
 import { HeartRateChart } from './charts/HeartRateChart';
@@ -26,6 +27,7 @@ import { HeartRateZoneDistribution } from './HeartRateZoneDistribution';
 import { PowerCurve } from './PowerCurve';
 import { PowerCurveChart } from './PowerCurveChart';
 import { PowerZoneDistribution } from './PowerZoneDistribution';
+import { SpeedDistribution } from './SpeedDistribution';
 
 type ActivitySummaryProps = {
   activity: ParsedActivity
@@ -294,6 +296,10 @@ export function ActivitySummary({
         </div>
 
         <div className="chart-card">
+          <SpeedDistribution records={selectedRecords} />
+        </div>
+
+        <div className="chart-card">
           <HeartRateChart
             records={activity.records}
             avgHeartRate={activity.avgHeartRate}
@@ -319,6 +325,10 @@ export function ActivitySummary({
             avgCadence={activity.avgCadence}
             onHoverElapsed={setHoveredElapsed}
           />
+        </div>
+
+        <div className="chart-card">
+          <CadenceDistribution records={selectedRecords} />
         </div>
 
         <div className="chart-card">
