@@ -2,10 +2,12 @@ import {
   CircleMarker,
   MapContainer,
   Polyline,
-  TileLayer
+  TileLayer,
+  Tooltip
 } from 'react-leaflet';
-
 import type { ActivityRecord } from '../features/import/fitParser';
+import { formatElapsedTime } from '../lib/chart';
+import { formatElevation, formatHeartRate, formatPower, formatSpeed } from '../lib/format';
 
 type ActivityMapProps = {
   records: ActivityRecord[]
@@ -141,7 +143,30 @@ export function ActivityMap({
                   fillOpacity: 1,
                   weight: 3,
                 }}
-              />
+              >
+                <Tooltip
+                  permanent
+                  direction="top"
+                  offset={[0, -8]}
+                  opacity={1}
+                >
+                  <div className="map-hover-tooltip">
+                    <strong>
+                      {hoveredElapsed !== null &&
+                        hoveredElapsed !== undefined
+                        ? formatElapsedTime(hoveredElapsed)
+                        : '-'}
+                    </strong>
+
+                    <span>Power {formatPower(hoveredRecord.power)}</span>
+                    <span>HR {formatHeartRate(hoveredRecord.heartRate)}</span>
+                    <span>Speed {formatSpeed(hoveredRecord.speed)}</span>
+                    <span>
+                      Elevation {formatElevation(hoveredRecord.altitude)}
+                    </span>
+                  </div>
+                </Tooltip>
+              </CircleMarker>
             )}
 
           {start && (

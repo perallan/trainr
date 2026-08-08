@@ -646,3 +646,34 @@ input[type="file"] {
   overflow: hidden;
   border-radius: 14px;
 }
+
+.leaflet-tooltip {
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(18, 24, 32, 0.96);
+  color: #f5f7fa;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.leaflet-tooltip-top::before {
+  border-top-color: rgba(18, 24, 32, 0.96);
+}
+
+.map-hover-tooltip {
+  display: grid;
+  gap: 3px;
+  min-width: 100px;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-hover-tooltip strong {
+  margin-bottom: 3px;
+  font-size: 0.9rem;
+}
+
+.map-hover-tooltip span {
+  color: #a4afbc;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
