@@ -7,12 +7,14 @@ type ElevationChartProps = {
   records: ActivityRecord[]
   onRangeChange?: ((start: number, end: number) => void) | undefined
   onResetZoom?: (() => void) | undefined
+  onHoverElapsed?: ((elapsed: number | null) => void) | undefined
 }
 
 export function ElevationChart({
   records,
   onRangeChange,
   onResetZoom,
+  onHoverElapsed,
 }: ElevationChartProps) {
   const data = useMemo(() => {
     const firstTimestamp = records.find(
@@ -42,6 +44,7 @@ export function ElevationChart({
       showBrush
       onRangeChange={onRangeChange}
       onResetZoom={onResetZoom}
+      onHoverElapsed={onHoverElapsed}
     />
   )
 }

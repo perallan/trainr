@@ -20,6 +20,8 @@ function createPowerRecords(
     speed: undefined,
     altitude: undefined,
     distance: undefined,
+    latitude: undefined,
+    longitude: undefined,
   }))
 }
 

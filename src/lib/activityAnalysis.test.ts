@@ -19,6 +19,8 @@ const records: ActivityRecord[] = [
     speed: 10,
     altitude: 100,
     distance: 0,
+    latitude: undefined,
+    longitude: undefined,
   },
   {
     timestamp: new Date(start.getTime() + 60 * 1000),
@@ -28,6 +30,8 @@ const records: ActivityRecord[] = [
     speed: 11,
     altitude: 110,
     distance: 600,
+    latitude: undefined,
+    longitude: undefined,
   },
   {
     timestamp: new Date(start.getTime() + 120 * 1000),
@@ -37,6 +41,8 @@ const records: ActivityRecord[] = [
     speed: 12,
     altitude: 120,
     distance: 1300,
+    latitude: undefined,
+    longitude: undefined,
   },
 ]
 
@@ -90,6 +96,8 @@ it('calculates normalized power for constant power', () => {
       speed: undefined,
       altitude: undefined,
       distance: undefined,
+      latitude: undefined,
+      longitude: undefined,
     }),
   )
 
@@ -111,6 +119,8 @@ it('gives higher normalized power for variable power', () => {
       speed: undefined,
       altitude: undefined,
       distance: undefined,
+      latitude: undefined,
+      longitude: undefined,
     }),
   )
 
@@ -170,6 +180,8 @@ describe('filterRecordsByElapsedRange', () => {
         speed: undefined,
         altitude: undefined,
         distance: 0,
+        latitude: undefined,
+        longitude: undefined,
       },
       {
         timestamp: new Date(start.getTime() + 30_000),
@@ -179,6 +191,8 @@ describe('filterRecordsByElapsedRange', () => {
         speed: undefined,
         altitude: undefined,
         distance: 300,
+        latitude: undefined,
+        longitude: undefined,
       },
       {
         timestamp: new Date(start.getTime() + 60_000),
@@ -188,6 +202,8 @@ describe('filterRecordsByElapsedRange', () => {
         speed: undefined,
         altitude: undefined,
         distance: 600,
+        latitude: undefined,
+        longitude: undefined,
       },
       {
         timestamp: new Date(start.getTime() + 90_000),
@@ -197,6 +213,8 @@ describe('filterRecordsByElapsedRange', () => {
         speed: undefined,
         altitude: undefined,
         distance: 900,
+        latitude: undefined,
+        longitude: undefined,
       },
     ]
 
@@ -222,6 +240,8 @@ it('returns an empty array when no timestamps exist', () => {
       speed: undefined,
       altitude: undefined,
       distance: undefined,
+      latitude: undefined,
+      longitude: undefined,
     },
   ]
 

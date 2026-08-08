@@ -6,11 +6,13 @@ import { ActivityLineChart } from './ActivityLineChart';
 type CadenceChartProps = {
   records: ActivityRecord[]
   avgCadence: number | undefined
+  onHoverElapsed?: ((elapsed: number | null) => void) | undefined
 }
 
 export function CadenceChart({
   records,
   avgCadence,
+  onHoverElapsed,
 }: CadenceChartProps) {
   const data = useMemo(() => {
     const firstTimestamp = records.find(
@@ -38,6 +40,7 @@ export function CadenceChart({
       data={data}
       unit="rpm"
       average={avgCadence}
+      onHoverElapsed={onHoverElapsed}
     />
   )
 }

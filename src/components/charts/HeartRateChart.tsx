@@ -6,11 +6,13 @@ import { ActivityLineChart } from './ActivityLineChart';
 type HeartRateChartProps = {
   records: ActivityRecord[]
   avgHeartRate: number | undefined
+  onHoverElapsed?: ((elapsed: number | null) => void) | undefined
 }
 
 export function HeartRateChart({
   records,
   avgHeartRate,
+  onHoverElapsed
 }: HeartRateChartProps) {
   const data = useMemo(() => {
     const firstTimestamp = records.find(
@@ -37,6 +39,7 @@ export function HeartRateChart({
       data={data}
       unit="bpm"
       average={avgHeartRate}
+      onHoverElapsed={onHoverElapsed}
     />
   )
 }

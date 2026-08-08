@@ -626,3 +626,23 @@ input[type="file"] {
     padding-inline: 10px;
   }
 }
+
+.activity-map__header {
+  margin-bottom: 20px;
+}
+
+.activity-map__header h3 {
+  margin: 0 0 6px;
+}
+
+.activity-map__header p {
+  margin: 0;
+  color: #8f9aa8;
+}
+
+.activity-map__canvas {
+  width: 100%;
+  height: 520px;
+  overflow: hidden;
+  border-radius: 14px;
+}

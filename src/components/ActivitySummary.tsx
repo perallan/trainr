@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { ParsedActivity } from '../features/import/fitParser';
+import type { ActivityRecord, ParsedActivity } from '../features/import/fitParser';
 import {
   calculateIntensityFactor,
   calculateRangeStats,
@@ -16,6 +16,7 @@ import {
   formatSpeed
 } from '../lib/format';
 import { useSettingsStore } from '../stores/settingsStore';
+import { ActivityMap } from './ActivityMap';
 import { CadenceChart } from './charts/CadenceChart';
 import { ElevationChart } from './charts/ElevationChart';
 import { HeartRateChart } from './charts/HeartRateChart';
@@ -28,6 +29,8 @@ import { PowerZoneDistribution } from './PowerZoneDistribution';
 
 type ActivitySummaryProps = {
   activity: ParsedActivity
+  selectedRecords?: ActivityRecord[] | undefined
+  hoveredElapsed?: number | null | undefined
 }
 
 export function ActivitySummary({
@@ -38,6 +41,7 @@ export function ActivitySummary({
   const maxHeartRate = useSettingsStore(
     (state) => state.maxHeartRate,
   )
+  const [hoveredElapsed, setHoveredElapsed] = useState<number | null>(null)
 
   const [chartResetKey, setChartResetKey] = useState(0)
   const [selectedRange, setSelectedRange] = useState<{
@@ -229,6 +233,17 @@ export function ActivitySummary({
           </section>
         )}
 
+        <div className="chart-card">
+          <ActivityMap
+            records={activity.records}
+            selectedRecords={
+              selectedRange !== null
+                ? selectedRecords
+                : undefined
+            }
+            hoveredElapsed={hoveredElapsed} />
+        </div>
+
         <section className="analysis-section">
           <div className="analysis-section__header">
             <div>
@@ -245,6 +260,7 @@ export function ActivitySummary({
               <PowerChart
                 records={activity.records}
                 avgPower={activity.avgPower}
+                onHoverElapsed={setHoveredElapsed}
               />
             </div>
 
@@ -281,6 +297,7 @@ export function ActivitySummary({
           <HeartRateChart
             records={activity.records}
             avgHeartRate={activity.avgHeartRate}
+            onHoverElapsed={setHoveredElapsed}
           />
         </div>
 
@@ -300,6 +317,7 @@ export function ActivitySummary({
           <CadenceChart
             records={activity.records}
             avgCadence={activity.avgCadence}
+            onHoverElapsed={setHoveredElapsed}
           />
         </div>
 
@@ -313,6 +331,7 @@ export function ActivitySummary({
               setSelectedRange(null)
               setChartResetKey((key) => key + 1)
             }}
+            onHoverElapsed={setHoveredElapsed}
           />
 
         </div>

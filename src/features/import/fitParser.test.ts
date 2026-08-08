@@ -32,3 +32,30 @@ describe('parseFit', () => {
     ).toBe(true)
   })
 })
+
+it('parses GPS coordinates', async () => {
+  const file = await readFile(
+    'test/fixtures/fit/long.fit',
+  )
+
+  const buffer = file.buffer.slice(
+    file.byteOffset,
+    file.byteOffset + file.byteLength,
+  ) as ArrayBuffer
+
+  const activity = await parseFit(buffer)
+
+  const gpsRecord = activity.records.find(
+    (record) =>
+      record.latitude !== undefined &&
+      record.longitude !== undefined,
+  )
+
+  expect(gpsRecord).toBeDefined()
+
+  expect(gpsRecord?.latitude).toBeGreaterThan(-90)
+  expect(gpsRecord?.latitude).toBeLessThan(90)
+
+  expect(gpsRecord?.longitude).toBeGreaterThan(-180)
+  expect(gpsRecord?.longitude).toBeLessThan(180)
+})

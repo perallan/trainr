@@ -31,6 +31,7 @@ type ActivityLineChartProps = {
   showBrush?: boolean
   onRangeChange?: ((start: number, end: number) => void) | undefined
   onResetZoom?: (() => void) | undefined
+  onHoverElapsed?: ((elapsed: number | null) => void) | undefined
 }
 
 export function ActivityLineChart({
@@ -42,6 +43,7 @@ export function ActivityLineChart({
   showBrush = false,
   onRangeChange,
   onResetZoom,
+  onHoverElapsed,
 }: ActivityLineChartProps) {
   const maxElapsed = data.at(-1)?.elapsed ?? 0
   const hourTicks = createHourTicks(maxElapsed)
@@ -86,7 +88,18 @@ export function ActivityLineChart({
 
       <div style={{ width: '100%', height: 300 }}>
         <ResponsiveContainer>
-          <LineChart data={data} syncId="activity" syncMethod="value">
+          <LineChart data={data} syncId="activity" syncMethod="value"
+            onMouseMove={(state) => {
+              const elapsed = state.activeLabel
+
+              if (typeof elapsed === 'number') {
+                onHoverElapsed?.(elapsed)
+              }
+            }}
+            onMouseLeave={() => {
+              onHoverElapsed?.(null)
+            }}
+          >
             <CartesianGrid
               stroke="rgba(255,255,255,0.08)"
               vertical={false}

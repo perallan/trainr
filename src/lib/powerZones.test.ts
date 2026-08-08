@@ -62,6 +62,8 @@ describe('calculatePowerZoneTimes', () => {
         speed: undefined,
         altitude: undefined,
         distance: undefined,
+        latitude: undefined,
+        longitude: undefined,
       },
       {
         timestamp: new Date(start.getTime() + 10_000),
@@ -71,6 +73,8 @@ describe('calculatePowerZoneTimes', () => {
         speed: undefined,
         altitude: undefined,
         distance: undefined,
+        latitude: undefined,
+        longitude: undefined,
       },
       {
         timestamp: new Date(start.getTime() + 30_000),
@@ -80,6 +84,8 @@ describe('calculatePowerZoneTimes', () => {
         speed: undefined,
         altitude: undefined,
         distance: undefined,
+        latitude: undefined,
+        longitude: undefined,
       },
       {
         timestamp: new Date(start.getTime() + 60_000),
@@ -89,6 +95,8 @@ describe('calculatePowerZoneTimes', () => {
         speed: undefined,
         altitude: undefined,
         distance: undefined,
+        latitude: undefined,
+        longitude: undefined,
       },
     ]
 

@@ -36,6 +36,12 @@ export type ActivityRecord = {
   speed: number | undefined
   altitude: number | undefined
   distance: number | undefined
+  latitude: number | undefined
+  longitude: number | undefined
+}
+
+function semicirclesToDegrees(value: number): number {
+  return value * (180 / 2 ** 31)
 }
 
 export async function parseFit(
@@ -83,6 +89,15 @@ export async function parseFit(
         record.enhancedAltitude ??
         record.altitude,
       distance: record.distance,
+      latitude:
+        record.positionLat !== undefined
+          ? semicirclesToDegrees(record.positionLat)
+          : undefined,
+
+      longitude:
+        record.positionLong !== undefined
+          ? semicirclesToDegrees(record.positionLong)
+          : undefined,
     })) ?? []
 
   console.log('First records:', records.slice(0, 5))

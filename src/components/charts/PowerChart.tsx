@@ -6,11 +6,13 @@ import { ActivityLineChart } from './ActivityLineChart';
 type PowerChartProps = {
   records: ActivityRecord[]
   avgPower: number | undefined
+  onHoverElapsed?: ((elapsed: number | null) => void) | undefined
 }
 
 export function PowerChart({
   records,
   avgPower,
+  onHoverElapsed,
 }: PowerChartProps) {
   const data = useMemo(() => {
     const firstTimestamp = records.find(
@@ -38,6 +40,7 @@ export function PowerChart({
       data={data}
       unit="W"
       average={avgPower}
+      onHoverElapsed={onHoverElapsed}
     />
   )
 }
