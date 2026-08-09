@@ -2,13 +2,13 @@
 
 A modern training analytics application for endurance athletes.
 
-> Status: v0.0.2 (Foundation)
+> Status: v0.1.0 (Interactive Activity Analysis)
 
 ## Philosophy
 
 Trainr is being built slowly and deliberately. The primary goal of the project is learning, experimentation and understanding the architectural decisions behind modern frontend applications.
 
-Every feature should be small enough to be understood, discussed and documented before moving forward.
+Every feature should be small enough to be understood, discussed, tested and documented before moving forward.
 
 ## Project Goals
 
@@ -17,23 +17,56 @@ Every feature should be small enough to be understood, discussed and documented 
 - Understand every architectural decision.
 - Prioritize simplicity over feature count.
 - Prefer boring and well understood solutions.
+- Build analysis features on tested domain logic.
 
 ## Current Scope
 
 Current version includes:
 
-- Project foundation
-- Application structure
-- Development tooling
-- Testing setup
+- React and TypeScript application foundation
+- React Router based application structure
+- Zustand settings store with local persistence
+- FIT file import
+- FIT parsing using the Garmin FIT SDK
+- Normalized activity data model
+- Activity summary dashboard
+- Interactive synchronized charts
+- Selected interval analysis
+- GPS route map
+- Chart-to-map hover synchronization
+- Power analysis
+  - Average and maximum power
+  - Normalized Power
+  - Intensity Factor
+  - Training Stress Score
+  - Work in kJ
+  - Power zones
+  - Time in power zones
+  - Best efforts
+  - Power curve
+- Heart rate analysis
+  - Average and maximum heart rate
+  - Heart rate zones
+  - Time in heart rate zones
+- Cadence analysis
+  - Cadence chart
+  - Cadence distribution
+- Speed analysis
+  - Speed chart
+  - Speed distribution
+- Elevation analysis
+- Persistent FTP and maximum heart rate settings
+- Unit and domain tests
+- Production build verification
 
 Not yet implemented:
 
-- FIT file import
-- Activity analysis
-- Training metrics
-- Power analysis
-- Elevation analysis
+- Persistent activity storage
+- Activity history
+- Multiple activity comparison
+- Long-term training load
+- Personal records across activities
+- Advanced route analysis
 - AI insights
 
 ## Project Rules
@@ -42,7 +75,7 @@ Not yet implemented:
 
 > Make boring things first.
 
-If a feature doesn't improve importing, parsing or displaying the first training activity, don't build it yet.
+Build the smallest useful foundation before introducing additional complexity.
 
 ### Rule #2
 
@@ -56,26 +89,25 @@ Builds, tests, structure and documentation are considered features.
 
 No architectural decision should be introduced before it can be explained and justified.
 
-## Roadmap
+### Rule #4
 
-### v0.0.2
+> Domain logic before UI.
 
-- Trainr foundation
-- Remove template application
-- Establish project structure
+Training calculations should be implemented and tested independently before being connected to presentation components.
 
-### v0.0.3
+## Architecture
 
-- FIT file import
+Trainr currently follows a small layered structure:
 
-### v0.0.4
-
-- Display raw activity data
-
-### v0.0.5
-
-- Activity dashboard
-
----
-
-Built for learning, endurance sports and good software engineering.
+```text
+FIT file
+   ↓
+Garmin FIT parser
+   ↓
+Normalized activity model
+   ↓
+Domain analysis functions
+   ↓
+React components
+   ↓
+Interactive dashboard
