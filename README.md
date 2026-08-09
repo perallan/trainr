@@ -2,7 +2,7 @@
 
 A modern training analytics application for endurance athletes.
 
-> Status: v0.1.0 (Interactive Activity Analysis)
+> Status: v0.2.0 (Persistent Activity Library)
 
 ## Philosophy
 
@@ -18,6 +18,7 @@ Every feature should be small enough to be understood, discussed, tested and doc
 - Prioritize simplicity over feature count.
 - Prefer boring and well understood solutions.
 - Build analysis features on tested domain logic.
+- Keep persistence, state management and presentation responsibilities clearly separated.
 
 ## Current Scope
 
@@ -25,15 +26,24 @@ Current version includes:
 
 - React and TypeScript application foundation
 - React Router based application structure
-- Zustand settings store with local persistence
+- Zustand application state
+- Persistent user settings with Zustand persist
 - FIT file import
 - FIT parsing using the Garmin FIT SDK
 - Normalized activity data model
+- Persistent activity storage using IndexedDB
+- Multiple imported activities
+- Activity library
+- Activity selection and reopening after refresh
+- Duplicate activity detection
+- Activity deletion
 - Activity summary dashboard
 - Interactive synchronized charts
 - Selected interval analysis
 - GPS route map
+- Selected route highlighting
 - Chart-to-map hover synchronization
+- Interactive map metrics tooltip
 - Power analysis
   - Average and maximum power
   - Normalized Power
@@ -44,6 +54,7 @@ Current version includes:
   - Time in power zones
   - Best efforts
   - Power curve
+  - FTP reference line
 - Heart rate analysis
   - Average and maximum heart rate
   - Heart rate zones
@@ -55,18 +66,24 @@ Current version includes:
   - Speed chart
   - Speed distribution
 - Elevation analysis
-- Persistent FTP and maximum heart rate settings
+- Persistent FTP setting
+- Persistent maximum heart rate setting
 - Unit and domain tests
 - Production build verification
 
-Not yet implemented:
+## Not Yet Implemented
 
-- Persistent activity storage
-- Activity history
+- Activity detail routes
+- Activity naming and metadata editing
+- Activity sorting and filtering
+- Activity search
 - Multiple activity comparison
-- Long-term training load
 - Personal records across activities
+- Long-term training load
+- Training history trends
 - Advanced route analysis
+- Cloud synchronization
+- User accounts
 - AI insights
 
 ## Project Rules
@@ -95,9 +112,15 @@ No architectural decision should be introduced before it can be explained and ju
 
 Training calculations should be implemented and tested independently before being connected to presentation components.
 
+### Rule #5
+
+> State management is not persistence.
+
+Zustand manages live application state. IndexedDB stores persistent activity data. These responsibilities should remain separate.
+
 ## Architecture
 
-Trainr currently follows a small layered structure:
+Trainr currently uses a small layered architecture:
 
 ```text
 FIT file
@@ -107,6 +130,10 @@ Garmin FIT parser
 Normalized activity model
    ↓
 Domain analysis functions
+   ↓
+IndexedDB persistence
+   ↓
+Zustand application state
    ↓
 React components
    ↓
